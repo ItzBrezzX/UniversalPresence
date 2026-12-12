@@ -1,0 +1,15 @@
+# UniversalPresence 1.0.0 - by KingBrezz. Buyer-configurable.
+server: {id: "", display-name: "My Server", public-slug: "my-server", public-address: "play.example.net", description: "A Minecraft server powered by UniversalPresence."}
+web:
+  local: {enabled: true, bind: "127.0.0.1", port: 8090, inject-token: true}
+  public: {enabled: false, bind: "0.0.0.0", base-url: "", allow-public-read: true}
+  admin-token: ""
+  cors-origins: ["http://127.0.0.1:8090", "http://localhost:8090"]
+  rate-limit-per-min: 120
+  tls: {enabled: false, keystore: "", password: ""}
+storage: {type: sqlite, file: "data/universalpresence.db", flush-interval-seconds: 30, retention-days: 30}
+sync: {enabled: false, endpoint: "https://api.example.net", api-key: "", interval-seconds: 15, timeout-ms: 5000, queue-size: 512, backoff-max-seconds: 60}
+tracking: {afk-threshold-seconds: 120, world: true, gamemode: true, blocks: true, combat: true, movement: true, economy: true, movement-sample-ms: 2000}
+discord: {webhook-url: "", backend-bot: false, notify-join: true, notify-leave: true, notify-startup: true, notify-shutdown: true, embed-color: "#22D3EE"}
+privacy: {public-page: true, show-players: true, show-worlds: false, show-gamemode: false, show-uptime: true, show-tps: false, show-motd: true, show-economy: false, show-stats: false, allow-lookup: true}
+debug: false

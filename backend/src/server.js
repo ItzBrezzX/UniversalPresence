@@ -1,0 +1,27 @@
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
+import Database from "better-sqlite3";
+import {WebSocketServer} from "ws";
+import http from "node:http";
+import "dotenv/config";
+const db=new Database(process.env.DATABASE_URL||"./data/universalpresence.db");db.pragma("journal_mode=WAL");
+const app=express();app.use(helmet());app.use(express.json({limit:"1mb"}));app.use(cors({origin:(process.env.CORS_ORIGINS||"").split(",").filter(Boolean)}));app.use(rateLimit({windowMs:60000,limit:+(process.env.RATE_LIMIT_PER_MIN||120)}));
+const server=http.createServer(app);const wss=new WebSocketServer({server,path:"/ws"});
+const broadcast=m=>{const s=JSON.stringify(m);for(const c of wss.clients)if(c.readyState===1)c.send(s);};
+const auth=(req,res,next)=>{if(req.headers["x-api-key"]!==process.env.PLUGIN_API_KEY)return res.status(401).json({error:{code:"unauthorized"}});next();};
+app.get("/api/v1/health",(req,res)=>res.json({ok:true,author:"KingBrezz"}));
+app.post("/api/v1/plugin/events",auth,(req,res)=>{const {server_id,events,name,platform}=req.body||{};if(!server_id||!Array.isArray(events))return res.status(400).json({error:{code:"validation"}});
+  const ins=db.prepare("INSERT INTO events(server_id,type,player,payload,ts) VALUES(?,?,?,?,?)");
+  const upP=db.prepare("INSERT INTO profiles(uuid,server_id,name,data,updated) VALUES(?,?,?,?,?) ON CONFLICT(uuid,server_id) DO UPDATE SET data=excluded.data,name=excluded.name,updated=excluded.updated");
+  for(const e of events.slice(0,200)){if(e.type==="profile"&&e.profile){upP.run(e.profile.uuid,server_id,e.profile.name,JSON.stringify(e.profile),Date.now());broadcast({type:"profile",server_id,profile:e.profile});}else{ins.run(server_id,e.type||"event",e.player||"",JSON.stringify(e),e.ts||Date.now());broadcast({type:"event",server_id,event:e});}}
+  db.prepare("INSERT INTO servers(id,name,platform,last_seen) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET last_seen=excluded.last_seen").run(server_id,name||server_id,platform||"",Date.now());
+  res.status(202).json({accepted:true});});
+const latestServer=()=>db.prepare("SELECT id FROM servers ORDER BY last_seen DESC LIMIT 1").get();
+app.get("/api/v1/server/status",(req,res)=>{const s=db.prepare("SELECT * FROM servers ORDER BY last_seen DESC LIMIT 1").get();if(!s)return res.json({status:"offline"});res.json({server_id:s.id,name:s.name,platform:s.platform,status:Date.now()-s.last_seen<60000?"online":"offline",last_sync:s.last_seen});});
+app.get("/api/v1/server/activity",(req,res)=>res.json({events:db.prepare("SELECT * FROM events ORDER BY ts DESC LIMIT 50").all()}));
+app.get("/api/v1/server/players",(req,res)=>{const s=latestServer();if(!s)return res.json({players:[]});res.json({players:db.prepare("SELECT data FROM profiles WHERE server_id=?").all(s.id).map(r=>JSON.parse(r.data))});});
+app.get("/api/v1/player/byname/:name",(req,res)=>{const r=db.prepare("SELECT data FROM profiles WHERE lower(name)=lower(?) ORDER BY updated DESC LIMIT 1").get(req.params.name);if(!r)return res.status(404).json({error:{code:"not_found"}});res.json(JSON.parse(r.data));});
+app.get("/api/v1/player/:uuid",(req,res)=>{const r=db.prepare("SELECT data FROM profiles WHERE uuid=? ORDER BY updated DESC LIMIT 1").get(req.params.uuid);if(!r)return res.status(404).json({error:{code:"not_found"}});res.json(JSON.parse(r.data));});
+server.listen(process.env.PORT||8443,()=>console.log("UniversalPresence backend by KingBrezz on :"+(process.env.PORT||8443)));

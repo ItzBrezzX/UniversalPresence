@@ -1,0 +1,21 @@
+name: UniversalPresence
+version: 1.0.0
+main: dev.kingbrezz.universalpresence.UniversalPresence
+api-version: '1.21'
+folia-supported: true
+authors: [KingBrezz]
+description: Premium presence & player analytics with local/public web dashboard.
+softdepend: [Vault]
+load: POSTWORLD
+commands:
+  up:
+    description: UniversalPresence admin
+    usage: /up <status|reload|sync|web|token|delete>
+    permission: up.admin
+  presence:
+    description: Control your public presence
+    usage: /presence <hide|show|status>
+    permission: up.use
+permissions:
+  up.admin: {default: op}
+  up.use: {default: true}

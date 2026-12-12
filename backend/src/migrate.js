@@ -1,0 +1,10 @@
+import Database from "better-sqlite3";
+import fs from "node:fs";
+import "dotenv/config";
+fs.mkdirSync("./data",{recursive:true});
+const db=new Database(process.env.DATABASE_URL||"./data/universalpresence.db");
+db.pragma("journal_mode=WAL");
+db.exec(`CREATE TABLE IF NOT EXISTS servers(id TEXT PRIMARY KEY,name TEXT,platform TEXT,last_seen INTEGER);
+CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY AUTOINCREMENT,server_id TEXT,type TEXT,player TEXT,payload TEXT,ts INTEGER);
+CREATE TABLE IF NOT EXISTS profiles(uuid TEXT,server_id TEXT,name TEXT,data TEXT,updated INTEGER,PRIMARY KEY(uuid,server_id));`);
+console.log("migrated");

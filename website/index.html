@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UniversalPresence - Public</title>
+<style>body{margin:0;background:#070b12;color:#e8eef7;font:15px/1.6 Inter,system-ui,sans-serif}.wrap{max-width:860px;margin:0 auto;padding:60px 24px}.card{background:#0e1626;border:1px solid #1d2a42;border-radius:12px;padding:24px}h1{font-size:26px}.chip{font:600 11px monospace;color:#22d3ee;border:1px solid rgba(34,211,238,.35);padding:3px 9px;border-radius:20px}</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="chip">UniversalPresence - KingBrezz</span>
+  <h1>Public server presence</h1>
+  <div class="card" id="s">Loading&hellip;</div>
+  <p style="color:#5f7189;font-size:12px;margin-top:16px">Field publik mengikuti privacy owner. IP, koordinat, inventory, chat tidak pernah dikumpulkan.</p>
+</div>
+<script src="config.js"></script>
+<script>
+fetch(window.UP_API+"/api/v1/server/status").then(r=>r.json()).then(s=>{
+  document.getElementById("s").innerHTML="<b>"+(s.name||"Server")+"</b> - "+s.status+"<br>Players: "+(s.players?.online??0)+" / "+(s.players?.max||"-")+"<br>Platform: "+(s.platform||"-");
+}).catch(()=>document.getElementById("s").textContent="Backend offline.");
+</script>
+</body>
+</html>
