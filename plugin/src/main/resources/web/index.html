@@ -1,107 +1,278 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" id="pxr-vp" content="width=device-width,initial-scale=1"><title>UniversalPresence - KingBrezz</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" id="pxr-vp" content="width=device-width,initial-scale=1">
+<title>UniversalPresence</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/skinview3d@3/bundles/skinview3d.bundle.js" defer></script>
 <style>
-:root{--bg:#070b12;--bg2:#0a101b;--sf:#0e1626;--sf2:#121c30;--bd:#1d2a42;--bd2:#2a3b5c;--tx:#e8eef7;--tx2:#9daec6;--tx3:#5f7189;--cy:#22d3ee;--cy2:#0ea5e9;--em:#34d399;--gd:#fbbf24;--rd:#f87171;--am:#a78bfa;--dp:#5865f2;--mono:'JetBrains Mono',monospace;--sans:'Inter',system-ui,sans-serif}
-*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--tx);font:14px/1.55 var(--sans);overflow-x:hidden}body.desk{overflow-x:auto}body.desk .shell{min-width:1100px}
-::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:6px}::-webkit-scrollbar-track{background:var(--bg2)}
+@import url('https://fonts.cdnfonts.com/css/minecraft-4');
+:root{--bg:#0b0f14;--bg2:#0e141b;--sf:#121a23;--sf2:#18222d;--bd:#232f3b;--bd2:#31404f;--tx:#e6edf3;--tx2:#9fb0c0;--tx3:#64788a;--cy:#4fd6be;--cy2:#2bb39a;--em:#5bd75b;--gd:#fcdb4f;--rd:#ff5555;--am:#b58cff;--bl:#55aaff;--mono:'JetBrains Mono',monospace;--sans:'Inter',system-ui,sans-serif;--mc:'Minecraft','Minecraftia',var(--mono)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scrollbar-color:var(--bd2) var(--bg2)}
+body{background:var(--bg);color:var(--tx);font:14px/1.55 var(--sans);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:url('https://assets.mcasset.cloud/1.20.1/assets/minecraft/textures/block/stone.png') repeat;background-size:64px 64px;image-rendering:pixelated;opacity:.05;pointer-events:none;z-index:0}
+body.desk{overflow-x:auto}body.desk .shell{min-width:1100px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bd2);border:2px solid var(--bg2);border-radius:6px}::-webkit-scrollbar-track{background:var(--bg2)}
 a{color:var(--cy);text-decoration:none}button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}input,select{font:inherit;color:var(--tx)}
-.shell{display:flex;min-height:100vh}.side{width:236px;flex:none;background:var(--bg2);border-right:1px solid var(--bd);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:40}
-.brand{display:flex;align-items:center;gap:10px;padding:18px;font-weight:700}.brand svg{width:26px;height:26px}.brand small{display:block;font:500 10px var(--mono);color:var(--tx3)}
-.side nav{padding:8px 12px;overflow-y:auto;flex:1}.side nav a{display:flex;gap:10px;align-items:center;color:var(--tx2);padding:9px 11px;border-radius:7px;font-weight:500;font-size:13px;margin-bottom:2px}.side nav a.on,.side nav a:hover{color:var(--cy);background:rgba(34,211,238,.08)}
-.side .foot{padding:14px 16px;border-top:1px solid var(--bd);font-size:11px;color:var(--tx3)}
-.main{flex:1;margin-left:236px;min-width:0}.top{position:sticky;top:0;z-index:30;height:56px;display:flex;align-items:center;gap:12px;padding:0 22px;background:rgba(7,11,18,.92);border-bottom:1px solid var(--bd);backdrop-filter:blur(8px)}
-.top h1{font-size:16px}.top .right{margin-left:auto;display:flex;gap:8px;align-items:center}.view{padding:22px 24px;max-width:1240px;margin:0 auto}
-.chip{display:inline-flex;align-items:center;gap:6px;font:600 10.5px var(--mono);padding:3px 9px;border-radius:20px;border:1px solid var(--bd2);color:var(--tx2)}.chip.cy{color:var(--cy);border-color:rgba(34,211,238,.35)}.chip.gn{color:var(--em);border-color:rgba(52,211,153,.35)}.chip.am{color:var(--gd);border-color:rgba(251,191,36,.35)}
-.btn{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:12.5px;padding:8px 14px;border-radius:7px;border:1px solid var(--bd2);background:var(--sf2)}.btn:hover{border-color:var(--cy2)}.btn.pri{background:var(--cy2);border-color:var(--cy2);color:#04121c}.btn.sm{padding:5px 10px;font-size:11.5px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px}.card .h{display:flex;align-items:center;gap:9px;padding:13px 16px;border-bottom:1px solid var(--bd);font-weight:600;font-size:13px}.card .h .r{margin-left:auto;display:flex;gap:7px}.card .b{padding:16px}
-.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.kpi{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px 16px}.kpi .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);font-weight:600}.kpi .v{font:600 22px var(--mono);margin-top:4px}.kpi .s{font-size:11px;color:var(--tx3)}
-table{width:100%;border-collapse:collapse;font-size:12.5px}th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--tx3);padding:9px 12px;border-bottom:1px solid var(--bd)}td{padding:10px 12px;border-bottom:1px solid var(--bd)}tr.click{cursor:pointer}tr.click:hover{background:rgba(34,211,238,.03)}
-.head{width:30px;height:30px;border-radius:5px;image-rendering:pixelated;background:var(--sf2)}.pc{display:flex;align-items:center;gap:10px;font-weight:600}
-.badge{font:600 10.5px var(--mono);padding:2px 8px;border-radius:14px}.badge.online{color:var(--em);background:rgba(52,211,153,.1)}.badge.ingame{color:var(--cy);background:rgba(34,211,238,.1)}.badge.afk{color:var(--gd);background:rgba(251,191,36,.1)}.badge.offline{color:var(--tx3);background:rgba(95,113,137,.14)}
-.inp{background:var(--bg2);border:1px solid var(--bd2);border-radius:7px;padding:8px 11px;font-size:12.5px;width:100%;outline:none}.inp:focus{border-color:var(--cy2)}
-.pgrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.pcard{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:14px;cursor:pointer}.pcard:hover{border-color:rgba(34,211,238,.4)}.pcard .t{display:flex;gap:11px;align-items:center}.pcard .head{width:42px;height:42px}.pcard .m{font:500 10.5px var(--mono);color:var(--tx3)}
-.profile{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}.stage{position:relative;height:400px;border-radius:10px;border:1px solid var(--bd);background:radial-gradient(ellipse 70% 55% at 50% 30%,rgba(14,165,233,.14),transparent 70%),linear-gradient(180deg,#0b1322,#070b12);overflow:hidden}.stage canvas{width:100%;height:100%;touch-action:none}.stage .floor{position:absolute;left:50%;bottom:30px;width:170px;height:30px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
-.vload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(7,11,18,.6);font:500 12px var(--mono);color:var(--tx2)}.spin{width:24px;height:24px;border:2.5px solid var(--bd2);border-top-color:var(--cy);border-radius:50%;animation:sp 1s linear infinite;margin-right:10px}@keyframes sp{to{transform:rotate(360deg)}}
-.vctrl{display:flex;flex-direction:column;gap:9px;margin-top:12px}.vctrl .row{display:flex;align-items:center;gap:9px;font-size:11.5px;color:var(--tx2)}.vctrl label{min-width:64px;font-size:10.5px;text-transform:uppercase;color:var(--tx3);font-weight:600}.vctrl input[type=range]{flex:1;accent-color:var(--cy)}
-.sec{margin-bottom:16px}.sec h2{font-size:15px;margin-bottom:10px}.empty{padding:30px;text-align:center;color:var(--tx3);font-size:12.5px}
-.banner{display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:9px;border:1px solid rgba(96,165,250,.3);background:rgba(96,165,250,.06);color:#93c5fd;font-size:12.5px;margin-bottom:16px}
-#toasts{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;flex-direction:column;gap:8px}.toast{background:var(--sf2);border:1px solid var(--bd2);border-radius:9px;padding:11px 14px;font-size:12.5px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
-.switch{position:relative;width:40px;height:22px;flex:none}.switch input{opacity:0;position:absolute;inset:0;cursor:pointer}.switch .tr{position:absolute;inset:0;background:var(--bd2);border-radius:20px;transition:.18s}.switch .tr::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--tx2);transition:.18s}.switch input:checked+.tr{background:var(--cy2)}.switch input:checked+.tr::after{transform:translateX(18px);background:#04121c}
-.cfgrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:13px}.cfgrow .lbl{flex:1}.cfgrow .lbl span{display:block;font-size:11px;color:var(--tx3)}
-#desk{position:fixed;inset:0;z-index:100;background:rgba(3,6,12,.86);display:none;align-items:center;justify-content:center;padding:20px}#desk.show{display:flex}.dcard{background:var(--sf);border:1px solid var(--bd2);border-radius:14px;max-width:380px;padding:24px}.dcard h3{font-size:16px;margin-bottom:8px}.dcard p{font-size:12.5px;color:var(--tx2);margin-bottom:16px}.dcard .btn{width:100%;justify-content:center;margin-bottom:8px}
-.burger{display:none}@media(max-width:1023px){.side{transform:translateX(-100%)}.side.open{transform:none}.main{margin-left:0}.burger{display:block}.profile{grid-template-columns:1fr}}@media(max-width:760px){.view{padding:16px 12px}}
-</style></head><body>
-<div class="shell" id="app"></div><div id="toasts"></div>
-<div id="desk"><div class="dcard"><h3>Tampilan desktop lebih optimal</h3><p>Dashboard ini dirancang untuk layar lebar. Mode desktop mengubah layout menjadi 1100px, bukan pengaturan "Situs desktop" bawaan browser.</p><button class="btn pri" onclick="deskOn()">OKE, MODE DESKTOP</button><button class="btn" onclick="deskOff()">Lanjut dalam mode mobile</button></div></div>
+.mc{font-family:var(--mc);text-shadow:2px 2px 0 rgba(0,0,0,.55);letter-spacing:.5px;font-weight:400}
+.shell{display:flex;min-height:100vh;position:relative;z-index:1}
+/* sidebar */
+.side{width:232px;flex:none;background:var(--bg2);border-right:1px solid var(--bd);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:40}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 16px 14px;border-bottom:1px solid var(--bd)}
+.brand .bx{width:34px;height:34px;border-radius:8px;background:var(--sf2);border:1px solid var(--bd2);display:flex;align-items:center;justify-content:center}
+.brand .bx img{width:22px;height:22px;image-rendering:pixelated}
+.brand b{font-family:var(--mc);font-size:13px;text-shadow:2px 2px 0 rgba(0,0,0,.5)}
+.brand small{display:block;font:500 9.5px var(--mono);color:var(--tx3);text-shadow:none}
+.srv{margin:12px 12px 4px;padding:11px;background:var(--sf);border:1px solid var(--bd);border-radius:9px}
+.srv .motd{font-family:var(--mc);font-size:12px;color:var(--em);text-shadow:2px 2px 0 rgba(0,0,0,.5);margin-top:5px;word-break:break-word}
+.srv .row{display:flex;align-items:center;gap:7px;font:500 10.5px var(--mono);color:var(--tx3)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}.dot.gn{background:var(--em)}.dot.rd{background:var(--rd)}.dot.gy{background:var(--tx3)}
+.dot.pulse{box-shadow:0 0 0 0 currentColor;animation:pg 2s infinite}
+@keyframes pg{0%{box-shadow:0 0 0 0 rgba(91,215,91,.5)}70%{box-shadow:0 0 0 6px rgba(91,215,91,0)}100%{box-shadow:0 0 0 0 rgba(91,215,91,0)}}
+.side nav{padding:8px 10px;overflow-y:auto;flex:1}
+.side nav .cap{font:600 9.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);padding:10px 8px 4px}
+.side nav a{display:flex;gap:10px;align-items:center;color:var(--tx2);padding:8px 9px;border-radius:7px;font-weight:500;font-size:13px;margin-bottom:1px;border:1px solid transparent}
+.side nav a:hover{color:var(--tx);background:var(--sf2)}
+.side nav a.on{color:var(--tx);background:var(--sf2);border-color:var(--bd2)}
+.side .foot{padding:11px 14px;border-top:1px solid var(--bd);font:500 10px var(--mono);color:var(--tx3);display:flex;gap:8px;align-items:center}
+/* icons */
+.ti{position:relative;width:18px;height:18px;display:inline-flex;flex:none}
+.ti img{width:18px;height:18px;image-rendering:pixelated;display:block}
+.ti .fb{display:none;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ti.failed img{display:none}.ti.failed .fb{display:block}
+.ti.lg{width:22px;height:22px}.ti.lg img,.ti.lg .fb{width:22px;height:22px}
+svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* main */
+.main{flex:1;margin-left:232px;min-width:0}
+.top{position:sticky;top:0;z-index:30;height:54px;display:flex;align-items:center;gap:12px;padding:0 20px;background:rgba(11,15,20,.93);border-bottom:1px solid var(--bd);backdrop-filter:blur(8px)}
+.top h1{font-family:var(--mc);font-size:15px;text-shadow:2px 2px 0 rgba(0,0,0,.5)}
+.top .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.view{padding:20px 22px;max-width:1240px;margin:0 auto}
+/* minecraft bevel buttons */
+.mbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:600 12.5px var(--sans);color:#fff;text-shadow:2px 2px 0 #3f3f3f;background:#6e6e6e;border:2px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.32),inset -2px -2px 0 rgba(0,0,0,.34);padding:7px 13px;border-radius:4px;transition:background .12s}
+.mbtn:hover{background:#7d8ea0}
+.mbtn:active{box-shadow:inset -2px -2px 0 rgba(255,255,255,.2),inset 2px 2px 0 rgba(0,0,0,.3)}
+.mbtn.sm{padding:4px 9px;font-size:11px}
+.mbtn.danger{color:#ff8080}
+.mbtn.icon{padding:6px 8px}
+/* cards / kpi */
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px}
+.card .h{display:flex;align-items:center;gap:9px;padding:12px 15px;border-bottom:1px solid var(--bd);font-weight:600;font-size:13px}
+.card .h .r{margin-left:auto;display:flex;gap:7px;align-items:center}
+.card .b{padding:15px}
+.grid{display:grid;gap:13px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.kpi{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:13px 15px;display:flex;gap:12px;align-items:center}
+.kpi .ti{width:26px;height:26px}.kpi .ti img,.kpi .ti .fb{width:26px;height:26px}
+.kpi .k{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3);font-weight:700}
+.kpi .v{font:600 20px var(--mono);margin-top:2px}
+.kpi .s{font-size:10.5px;color:var(--tx3)}
+/* tables / lists */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);padding:8px 12px;border-bottom:1px solid var(--bd)}
+td{padding:9px 12px;border-bottom:1px solid var(--bd)}
+tr.click{cursor:pointer}tr.click:hover{background:rgba(79,214,190,.05)}
+.head{width:30px;height:30px;border-radius:4px;image-rendering:pixelated;background:var(--sf2)}
+.pc{display:flex;align-items:center;gap:10px;font-weight:600}
+.badge{font:600 10px var(--mono);padding:2px 8px;border-radius:3px;border:1px solid}
+.badge.online{color:var(--em);border-color:rgba(91,215,91,.4);background:rgba(91,215,91,.08)}
+.badge.ingame{color:var(--cy);border-color:rgba(79,214,190,.4);background:rgba(79,214,190,.08)}
+.badge.afk{color:var(--gd);border-color:rgba(252,219,79,.4);background:rgba(252,219,79,.08)}
+.badge.offline{color:var(--tx3);border-color:var(--bd2);background:var(--sf2)}
+.inp{background:var(--bg2);border:1px solid var(--bd2);border-radius:6px;padding:7px 11px;font-size:12.5px;width:100%;outline:none}
+.inp:focus{border-color:var(--cy)}
+select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239fb0c0' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px}
+/* profiles grid */
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+.pcard{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:13px;cursor:pointer;transition:border-color .15s,transform .15s}
+.pcard:hover{border-color:var(--cy);transform:translateY(-2px)}
+.pcard .t{display:flex;gap:11px;align-items:center}
+.pcard .head{width:42px;height:42px}
+.pcard .m{font:500 10.5px var(--mono);color:var(--tx3);margin-top:9px}
+/* feed */
+.fitem{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:12.5px;align-items:center}
+.fitem:last-child{border-bottom:none}
+.fitem .ft{font:500 10px var(--mono);color:var(--tx3);margin-left:auto;white-space:nowrap}
+.fchip{font:600 11px var(--sans);padding:4px 10px;border-radius:4px;border:1px solid var(--bd);color:var(--tx2);background:var(--sf)}
+.fchip:hover{border-color:var(--bd2);color:var(--tx)}
+.fchip.on{color:var(--cy);border-color:var(--cy);background:rgba(79,214,190,.08)}
+/* profile / 3d */
+.profile{display:grid;grid-template-columns:345px minmax(0,1fr);gap:15px;align-items:start}
+.stage{position:relative;height:400px;border-radius:10px;border:1px solid var(--bd);overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 28%,rgba(79,214,190,.13),transparent 70%),linear-gradient(180deg,#101a22,#0b0f14)}
+.stage canvas{width:100%;height:100%;touch-action:none;display:block}
+.stage .floor{position:absolute;left:50%;bottom:26px;width:180px;height:34px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);pointer-events:none}
+.stage .floorimg{position:absolute;left:50%;bottom:14px;width:128px;height:32px;transform:translateX(-50%);image-rendering:pixelated;opacity:.5;pointer-events:none}
+.vload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(11,15,20,.65);font:500 11.5px var(--mono);color:var(--tx2)}
+.spin{width:22px;height:22px;border:2.5px solid var(--bd2);border-top-color:var(--cy);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.vctrl{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.vctrl .row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--tx2)}
+.vctrl label{min-width:52px;font-size:9.5px;text-transform:uppercase;color:var(--tx3);font-weight:700;letter-spacing:.05em}
+.vctrl input[type=range]{flex:1;accent-color:var(--cy)}
+.vctrl select{padding:5px 8px;font-size:11px}
+.sec{margin-bottom:15px;scroll-margin-top:70px}
+.sec h2{font-family:var(--mc);font-size:14px;margin-bottom:9px;text-shadow:2px 2px 0 rgba(0,0,0,.5)}
+.empty{padding:26px;text-align:center;color:var(--tx3);font-size:12.5px}
+/* switches */
+.switch{position:relative;width:38px;height:20px;flex:none}
+.switch input{opacity:0;position:absolute;inset:0;cursor:pointer;z-index:2}
+.switch .tr{position:absolute;inset:0;background:var(--bd2);border-radius:4px;box-shadow:inset 1px 1px 0 rgba(0,0,0,.4);transition:.15s}
+.switch .tr::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:3px;background:#8b98a5;transition:.15s}
+.switch input:checked+.tr{background:var(--cy2)}
+.switch input:checked+.tr::after{transform:translateX(18px);background:#eafffa}
+.cfgrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.cfgrow .lbl{flex:1}.cfgrow .lbl span{display:block;font-size:11px;color:var(--tx3)}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:90;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--sf2);border:1px solid var(--bd2);border-left:3px solid var(--cy);border-radius:6px;padding:10px 14px;font-size:12.5px;box-shadow:0 10px 26px rgba(0,0,0,.5);animation:tin .22s ease}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+code{font:500 11.5px var(--mono);color:var(--cy);background:rgba(79,214,190,.08);padding:1px 6px;border-radius:4px}
+.burger{display:none}
+@media(max-width:1023px){.side{transform:translateX(-100%);transition:transform .2s}.side.open{transform:none}.main{margin-left:0}.burger{display:inline-flex}.profile{grid-template-columns:1fr}}
+@media(max-width:760px){.view{padding:14px 12px}}
+</style>
+</head>
+<body>
+<div class="shell" id="app"></div>
+<div id="toasts"></div>
 <script>
 const BOOT=__UP_BOOT__;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const A='https://assets.mcasset.cloud/1.20.1/assets/minecraft/';
+const TEX={overview:'textures/block/grass_block_top.png',online:'textures/block/glowstone.png',profiles:'textures/block/beacon.png',stats:'textures/block/diamond_block.png',activity:'textures/block/furnace_front.png',economy:'textures/block/gold_block.png',status:'textures/block/redstone_lamp_on.png',api:'textures/block/command_block_front.png',config:'textures/block/anvil.png',privacy:'textures/block/iron_bars.png',docs:'textures/block/bookshelf.png'};
+const IC={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17" cy="9" r="2.5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c1-4 4-6 7.5-6s6.5 2 7.5 6"/>',signal:'<path d="M4 19v-3M9 19v-7M14 19V8M19 19V4"/>',activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 8.5c-.8-1-2-1.5-3-1.5-1.7 0-3 1-3 2.5s1.3 2 3 2.5 3 1 3 2.5-1.3 2.5-3 2.5c-1.2 0-2.4-.6-3-1.5"/>',server:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',discord:'<path d="M8.5 5.5A16 16 0 0 1 12 5a16 16 0 0 1 3.5.5c2 .5 3.5 1.5 3.5 1.5 1.5 3 2 6.5 1.5 9.5-2 1.5-4 2.5-4 2.5l-1-1.5"/><path d="M8.5 5.5S6 6 5 7c-1.5 3-2 6.5-1.5 9.5 2 1.5 4 2.5 4 2.5l1-1.5"/><circle cx="9" cy="12.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12.5" r="1.2" fill="currentColor" stroke="none"/>',code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>',shield:'<path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6l-7-3Z"/><path d="m9 11.5 2 2 4-4"/>',cog:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',book:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17.5H6.5A2.5 2.5 0 0 0 4 22V4.5Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/>',key:'<circle cx="8" cy="15" r="4.5"/><path d="m11.5 11.5 8-8"/><path d="M16 4l3 3"/>',snd:'<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>',mute:'<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m17 9 4 6M21 9l-4 6"/>',back:'<path d="M20 12H4M10 6l-6 6 6 6"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4V8Z"/><circle cx="12" cy="13" r="3.5"/>',dl:'<path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',check:'<path d="m4.5 12.5 5 5 10-11"/>',x:'<path d="M5 5l14 14M19 5 5 19"/>',refresh:'<path d="M20 11a8 8 0 0 0-14.9-3M4 13a8 8 0 0 0 14.9 3"/><path d="M20 4v4h-4M4 20v-4h4"/>'};
+const svg=n=>`<svg class="ic fb" viewBox="0 0 24 24">${IC[n]||IC.home}</svg>`;
+const ti=(tex,fb,cls)=>`<span class="ti ${cls||''}"><img src="${A+TEX[tex]}" alt="" loading="lazy" onerror="this.parentNode.classList.add('failed')">${svg(fb)}</span>`;
 const fmt={dur:s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+"h "+m+"m":m+"m"},ago:t=>{const s=Math.floor((Date.now()-t)/1000);return s<60?s+"s ago":s<3600?Math.floor(s/60)+"m ago":Math.floor(s/3600)+"h ago"},num:n=>Number(n||0).toLocaleString(),money:n=>"$"+fmt.num(Math.round(n||0))};
 let TOKEN=BOOT.token||localStorage.getItem("up_token")||"";
-let DATA={status:null,players:[],activity:[],leader:[]},cfg=null;
-let route="overview",viewer=null,curPlayer=null;
-const api=async(p,opt={})=>{const h={"Content-Type":"application/json",...(opt.headers||{})};if(TOKEN)h.Authorization="Bearer "+TOKEN;const r=await fetch(p,{...opt,headers:h});if(r.status===401){toast("Perlu token admin");throw new Error("auth")}return r.json();};
-const toast=m=>{const t=document.createElement("div");t.className="toast";t.textContent=m;$("#toasts").appendChild(t);setTimeout(()=>t.remove(),3500)};
+let DATA={status:null,players:[],activity:[],leader:[]},cfg=null,route="overview",viewer=null,curPlayer=null;
+let soundOn=localStorage.getItem("up_snd")!=="0";
+const SND=A+"sounds/note/pling.ogg";
+function click(){if(!soundOn)return;try{const a=new Audio(SND);a.volume=.22;a.play().catch(()=>{});}catch(e){}}
+const api=async(p,opt={})=>{const h={"Content-Type":"application/json",...(opt.headers||{})};if(TOKEN)h.Authorization="Bearer "+TOKEN;const r=await fetch(p,{...opt,headers:h});if(r.status===401){toast("Admin token required");throw new Error("auth")}return r.json();};
+const toast=m=>{const t=document.createElement("div");t.className="toast";t.textContent=m;$("#toasts").appendChild(t);setTimeout(()=>{t.style.opacity="0";t.style.transition=".25s";setTimeout(()=>t.remove(),260)},3200)};
 const head=uuid=>`<img class="head" loading="lazy" src="https://crafatar.com/avatars/${uuid}?size=64&overlay" onerror="this.src='https://crafatar.com/avatars/8667ba71-b85a-4004-af54-457a9734eed7?size=64'">`;
 const badge=s=>`<span class="badge ${s}">${s}</span>`;
-const NAV=[["overview","Overview"],["profiles","Player Profiles"],["online","Online Players"],["stats","Player Statistics"],["activity","Player Activity"],["economy","Economy"],["status","Server Status"],["discord","Discord"],["api","API"],["privacy","Privacy"],["config","Configuration"],["docs","Documentation"]];
-function barChart(id,labels,values,color){const cv=$(id);if(!cv)return;const dpr=devicePixelRatio||1;const w=cv.clientWidth||300,h=cv.clientHeight||120;cv.width=w*dpr;cv.height=h*dpr;const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);const max=Math.max(...values,1);const bw=w/values.length*0.68;ctx.clearRect(0,0,w,h);values.forEach((v,i)=>{const x=i*(w/values.length)+(w/values.length-bw)/2;const bh=(v/max)*(h-22);ctx.fillStyle=color;ctx.fillRect(x,h-20-bh,bw,bh);ctx.fillStyle="#5f7189";ctx.font="9px JetBrains Mono";ctx.fillText(String(labels[i]).slice(5),x,h-7);});}
-function shell(){$("#app").innerHTML=`<aside class="side" id="side"><div class="brand"><svg viewBox="0 0 24 24"><rect x="4" y="17" width="16" height="4" rx="1" fill="#1e293b"/><rect x="9" y="13" width="6" height="4" fill="#0ea5e9"/><rect x="10.5" y="2" width="3" height="12" fill="#22d3ee"/></svg><div>UniversalPresence<small>by KingBrezz &middot; v1.0.0</small></div></div><nav>${NAV.map(n=>`<a href="#" data-r="${n[0]}" class="${route===n[0]?"on":""}">${n[1]}</a>`).join("")}</nav><div class="foot">${esc(BOOT.platform||"Paper")} &middot; ${BOOT.mode==="public"?"PUBLIC":"LOCAL"}<br>&copy; KingBrezz</div></aside><div class="main"><div class="top"><button class="burger btn sm" onclick="$('#side').classList.toggle('open')">&equiv;</button><h1 id="title">Overview</h1><div class="right"><span class="chip gn" id="conn">&bull; live</span>${BOOT.mode==="public"?'<span class="chip am">public</span>':'<span class="chip cy">local</span>'}<button class="btn sm" onclick="tokenPrompt()">Token</button></div></div><div class="view" id="view"></div></div>`;
-  $$(".side nav a").forEach(a=>a.onclick=e=>{e.preventDefault();if(route==="player"&&viewer){try{viewer.dispose()}catch(e){}viewer=null;}route=a.dataset.r;$("#side").classList.remove("open");render();});}
-function tokenPrompt(){const t=prompt("Admin token (auto di loopback):",TOKEN);if(t){TOKEN=t;localStorage.setItem("up_token",t);refresh();}}
-async function refresh(){try{DATA.status=await api("/api/v1/server/status");DATA.players=(await api("/api/v1/server/players")).players||[];DATA.activity=(await api("/api/v1/server/activity")).events||[];DATA.leader=(await api("/api/v1/leaderboard?metric=playtime")).rows||[];const c=$("#conn");if(c)c.innerHTML="&bull; live";if(route!=="player")render();}catch(e){const c=$("#conn");if(c)c.innerHTML="&circ; offline";}}
-function render(){shell();$("#title").textContent=(NAV.find(n=>n[0]===route)||["","Player"])[1];const v=$("#view");
- if(route==="overview")v.innerHTML=overview();
- else if(route==="profiles")v.innerHTML=profiles();
- else if(route==="online")v.innerHTML=online();
- else if(route==="stats")v.innerHTML=stats();
- else if(route==="activity")v.innerHTML=activity();
- else if(route==="economy")v.innerHTML=economy();
- else if(route==="status")v.innerHTML=status();
- else if(route==="discord")v.innerHTML=discord();
- else if(route==="api")v.innerHTML=apiPage();
+const NAV=[["overview","Overview","tex","overview","home"],["online","Online Players","tex","online","users"],["profiles","Player Profiles","tex","profiles","user"],["stats","Statistics","tex","stats","signal"],["activity","Activity","tex","activity","activity"],["economy","Economy","tex","economy","coin"],["status","Server Status","tex","status","server"],["discord","Discord","svg","discord","discord"],["api","API","tex","api","code"],["privacy","Privacy","tex","privacy","shield"],["config","Configuration","tex","config","cog"],["docs","Documentation","tex","docs","book"]];
+const navIcon=n=>n[2]==="tex"?ti(n[3],n[4]):`<span class="ti">${svg(n[3])}</span>`;
+function barChart(id,labels,values,color){const cv=$(id);if(!cv)return;const dpr=devicePixelRatio||1;const w=cv.clientWidth||300,h=cv.clientHeight||120;cv.width=w*dpr;cv.height=h*dpr;const ctx=cv.getContext("2d");ctx.scale(dpr,dpr);const max=Math.max(...values,1);const bw=w/values.length*.68;ctx.clearRect(0,0,w,h);values.forEach((v,i)=>{const x=i*(w/values.length)+(w/values.length-bw)/2;const bh=(v/max)*(h-20);ctx.fillStyle=color;ctx.fillRect(x,h-18-bh,bw,bh);ctx.fillStyle="#64788a";ctx.font="9px JetBrains Mono";ctx.fillText(String(labels[i]).slice(5),x,h-5);});}
+function shell(){$("#app").innerHTML=`
+<aside class="side" id="side">
+ <div class="brand"><span class="bx"><img src="${A+TEX.profiles}" alt="" onerror="this.style.display='none'"></span><div><b>UniversalPresence</b><small>v2.0.0 &middot; ${esc(BOOT.platform||"Paper")}</small></div></div>
+ <div class="srv"><div class="row"><span class="dot gn pulse" id="sdot"></span><span id="sname">${esc(BOOT.server||"Server")}</span></div><div class="motd" id="smotd">${esc(BOOT.server||"Server")}</div><div class="row" style="margin-top:6px"><span id="smode">${BOOT.mode==="public"?"PUBLIC":"LOCAL"}</span><span style="margin-left:auto" id="sonline">-</span></div></div>
+ <nav>${["Analytics:overview,online,profiles,stats,activity,economy","Operations:status,discord,api","Controls:privacy,config,docs"].map(g=>{const[cap,ids]=g.split(":");return `<div class="cap">${cap}</div>`+ids.split(",").map(id=>{const n=NAV.find(x=>x[0]===id);return `<a href="#" data-r="${id}" class="${route===id||(route==="player"&&id==="profiles")?"on":""}">${navIcon(n)}${n[1]}</a>`}).join("")}).join("")}</nav>
+ <div class="foot"><span class="dot gn" id="fdot"></span><span id="ftxt">connected</span><button class="mbtn sm icon" style="margin-left:auto" onclick="toggleSound()" title="Sound">${svg(soundOn?"snd":"mute")}</button></div>
+</aside>
+<div class="main">
+ <div class="top"><button class="mbtn sm icon burger" onclick="$('#side').classList.toggle('open')">${svg("menu")}</button><h1 id="title">Overview</h1><div class="right"><span class="fchip" id="qwrap" style="display:none"></span><button class="mbtn sm" onclick="tokenPrompt()">${svg("key")} Token</button></div></div>
+ <div class="view" id="view"></div>
+</div>`;
+ $$(".side nav a").forEach(a=>a.onclick=e=>{e.preventDefault();click();leavePlayer();route=a.dataset.r;$("#side").classList.remove("open");render();});}
+function leavePlayer(){if(viewer){try{viewer.dispose()}catch(e){}viewer=null;}}
+function toggleSound(){soundOn=!soundOn;localStorage.setItem("up_snd",soundOn?"1":"0");click();const f=$(".side .foot button");if(f)f.innerHTML=svg(soundOn?"snd":"mute");}
+function tokenPrompt(){const t=prompt("Admin token:",TOKEN);if(t){TOKEN=t;localStorage.setItem("up_token",t);refresh();}}
+async function refresh(){try{DATA.status=await api("/api/v1/server/status");DATA.players=(await api("/api/v1/server/players")).players||[];DATA.activity=(await api("/api/v1/server/activity")).events||[];DATA.leader=(await api("/api/v1/leaderboard?metric=playtime")).rows||[];
+ const so=$("#sonline");if(so)so.textContent=(DATA.status?.players?.online??DATA.players.length)+" online";
+ const fd=$("#fdot");if(fd)fd.className="dot gn";const ft=$("#ftxt");if(ft)ft.textContent="connected";
+ if(route!=="player")render();}catch(e){const fd=$("#fdot");if(fd)fd.className="dot rd";const ft=$("#ftxt");if(ft)ft.textContent="offline";}}
+function render(){shell();const n=NAV.find(x=>x[0]===route);$("#title").textContent=route==="player"?(curPlayer?.name||"Player"):n?n[1]:"Player";const v=$("#view");
+ if(route==="overview")v.innerHTML=vOverview();
+ else if(route==="online")v.innerHTML=vOnline();
+ else if(route==="profiles")v.innerHTML=vProfiles();
+ else if(route==="stats")v.innerHTML=vStats();
+ else if(route==="activity")v.innerHTML=vActivity();
+ else if(route==="economy")v.innerHTML=vEconomy();
+ else if(route==="status")v.innerHTML=vStatus();
+ else if(route==="discord")v.innerHTML=vDiscord();
+ else if(route==="api")v.innerHTML=vApi();
  else if(route==="privacy"){loadPrivacy();return;}
- else if(route==="config"){loadConfig();return;}
- else if(route==="docs")v.innerHTML=docs();
- bind();}
-async function loadPrivacy(){const v=$("#view");try{if(!cfg)cfg=(await api("/api/v1/config")).privacy;v.innerHTML=privacyHTML();bind();}catch(e){v.innerHTML='<div class="card"><div class="b"><div class="empty">Butuh token admin.</div></div></div>';}}
-async function loadConfig(){const v=$("#view");try{if(!cfg)cfg=(await api("/api/v1/config")).privacy;v.innerHTML=configHTML();bind();}catch(e){v.innerHTML='<div class="card"><div class="b"><div class="empty">Butuh token admin.</div></div></div>';}}
-const kpi=(k,v,s)=>`<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div>${s?`<div class="s">${s}</div>`:""}</div>`;
-function overview(){const s=DATA.status||{};return `<div class="banner">Premium analytics &middot; ${esc(BOOT.server||s.name||"Server")} &middot; data real dari plugin (SQLite). Tanpa statistik palsu.</div><div class="grid kpis">${kpi("Online",(s.players?.online??DATA.players.length)+" / "+(s.players?.max??40))}${kpi("Platform",esc(s.platform||BOOT.platform||"Paper"))}${kpi("Uptime",s.uptime_seconds?fmt.dur(s.uptime_seconds):"&mdash;")}${kpi("TPS",s.tps!=null?Number(s.tps).toFixed(1):"hidden")}</div><div class="grid" style="grid-template-columns:1.4fr 1fr;margin-top:14px"><div class="card"><div class="h">Top playtime</div><div class="b">${leaderTable(DATA.leader)}<canvas id="lbChart" style="width:100%;height:140px;margin-top:10px"></canvas></div></div><div class="card"><div class="h">Recent activity</div><div class="b">${DATA.activity.slice(0,8).map(e=>`<div style="padding:6px 0;border-bottom:1px solid var(--bd);font-size:12px">${esc(e.type)} <span style="color:var(--tx3)">${fmt.ago(e.ts)}</span></div>`).join("")||'<div class="empty">Belum ada aktivitas.</div>'}</div></div></div>`;}
-function leaderTable(rows){return rows.length?`<table><tr><th>#</th><th>Player</th><th>Hours</th></tr>${rows.map(r=>`<tr class="click" data-uuid="${r.uuid}"><td>${r.rank}</td><td><span class="pc">${head(r.uuid)}${esc(r.name)}</span></td><td style="font-family:var(--mono);color:var(--cy)">${Number(r.value).toFixed(1)}</td></tr>`).join("")}</table>`:'<div class="empty">Belum ada data.</div>';}
-function profiles(){return `<div class="grid pgrid">${DATA.players.map(p=>`<div class="pcard" data-uuid="${p.uuid}"><div class="t">${head(p.uuid)}<div><b>${esc(p.name)}</b><div>${badge(p.status)}</div></div></div><div class="m" style="margin-top:10px">${esc(p.world||"")} &middot; ${esc(p.gamemode||"")}<br>session ${fmt.dur(p.session_seconds||0)} &middot; ${Number(p.playtime_hours||0).toFixed(1)}h lifetime</div></div>`).join("")||'<div class="empty">Tidak ada player online.</div>'}</div>`;}
-function online(){return `<div class="card"><div class="h">Online players <span class="r"><input class="inp" id="q" placeholder="Search&hellip;" style="width:180px"></span></div><div class="b" style="overflow-x:auto"><table id="ot"><tr><th>Player</th><th>Status</th><th>World</th><th>Mode</th><th>Session</th><th>Lifetime</th></tr>${DATA.players.map(p=>`<tr class="click" data-uuid="${p.uuid}"><td><span class="pc">${head(p.uuid)}${esc(p.name)}</span></td><td>${badge(p.status)}</td><td>${esc(p.world||"&mdash;")}</td><td>${esc(p.gamemode||"&mdash;")}</td><td style="font-family:var(--mono)">${fmt.dur(p.session_seconds||0)}</td><td style="font-family:var(--mono);color:var(--cy)">${Number(p.playtime_hours||0).toFixed(1)}h</td></tr>`).join("")}</table></div></div>`;}
-function stats(){return `<div class="card"><div class="h">Leaderboard <span class="r"><select class="inp" id="metric" style="width:160px"><option value="playtime">Playtime</option><option value="blocks">Blocks</option><option value="kills">Mob kills</option><option value="kd">K/D</option><option value="distance">Distance</option></select></span></div><div class="b" id="lb">${leaderTable(DATA.leader)}<canvas id="lbChart" style="width:100%;height:140px;margin-top:10px"></canvas></div></div>`;}
-function activity(){return `<div class="card"><div class="h">Activity</div><div class="b">${DATA.activity.map(e=>`<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:12.5px"><span class="chip cy">${esc(e.type)}</span><span style="flex:1">${esc(e.payload||"")}</span><span style="color:var(--tx3);font-family:var(--mono)">${fmt.ago(e.ts)}</span></div>`).join("")||'<div class="empty">Belum ada aktivitas.</div>'}</div></div>`;}
-function economy(){const withE=DATA.players.filter(p=>p.balance!=null);return `<div class="banner">Vault bridge: ${withE.length?"terhubung":"tidak tersedia - install Vault + provider (EssentialsX/CMI)."}</div><div class="card"><div class="h">Balances</div><div class="b"><table><tr><th>Player</th><th>Balance</th></tr>${withE.map(p=>`<tr class="click" data-uuid="${p.uuid}"><td><span class="pc">${head(p.uuid)}${esc(p.name)}</span></td><td style="font-family:var(--mono);color:var(--gd)">${fmt.money(p.balance)}</td></tr>`).join("")||'<tr><td colspan=2><div class="empty">Tidak ada data ekonomi.</div></td></tr>'}</table></div></div>`;}
-function status(){const s=DATA.status||{};return `<div class="grid kpis">${kpi("Status","Online")}${kpi("Players",(s.players?.online??0)+" / "+(s.players?.max??0))}${kpi("Uptime",s.uptime_seconds?fmt.dur(s.uptime_seconds):"&mdash;")}${kpi("Platform",esc(s.platform||""))}</div><div class="card" style="margin-top:14px"><div class="h">Public presence</div><div class="b" style="font-size:13px;color:var(--tx2)">Halaman publik aktif sesuai <code>web.public</code> &amp; <code>privacy</code>. IP, koordinat, inventory, chat tidak pernah dikumpulkan.</div></div>`;}
-function discord(){return `<div class="card"><div class="h">Discord</div><div class="b" style="font-size:13px;color:var(--tx2)"><p>Webhook: <code>discord.webhook-url</code>. Command interaktif /presence /server /online /player /stats dijalankan bot Node (<code>discord/</code>) yang membaca data dari backend. Token di <code>.env</code>, tidak pernah di frontend.</p><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${["/presence","/server","/online","/player name:","/stats name:"].map(c=>`<span class="chip">${c}</span>`).join("")}</div></div></div>`;}
-function apiPage(){return `<div class="card"><div class="h">REST API v1</div><div class="b"><table><tr><th>Method</th><th>Endpoint</th><th>Auth</th></tr>${[["GET","/api/v1/server/status","public"],["GET","/api/v1/server/players","public"],["GET","/api/v1/server/activity","public"],["GET","/api/v1/player/:uuid","admin/public"],["GET","/api/v1/leaderboard?metric=","public"],["GET","/api/v1/economy","admin"],["GET","/api/v1/config","admin"],["POST","/api/v1/config","admin"]].map(r=>`<tr><td><span class="chip ${r[0]==="GET"?"gn":"am"}">${r[0]}</span></td><td style="font-family:var(--mono);font-size:11.5px">${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table><p style="margin-top:12px;font-size:12px;color:var(--tx3)">Auth: Authorization: Bearer &lt;token&gt;. Rate limit 120/min.</p></div></div>`;}
-function privacyHTML(){const flags=Object.keys(cfg||{});return `<div class="card"><div class="h">Privacy toggles <span class="r"><button class="btn sm pri" onclick="savePrivacy()">Save</button></span></div><div class="b">${flags.map(k=>`<div class="cfgrow"><div class="lbl"><b>${k}</b><span>Atur visibilitas field ini di halaman publik &amp; API.</span></div><label class="switch"><input type="checkbox" data-k="${k}" ${cfg[k]?"checked":""}><span class="tr"></span></label></div>`).join("")}</div></div>`;}
-async function savePrivacy(){const out={};$$("[data-k]").forEach(el=>out[el.dataset.k]=el.checked);try{await api("/api/v1/config",{method:"POST",body:JSON.stringify(out)});toast("Privacy tersimpan");}catch(e){toast("Gagal menyimpan");}}
-function configHTML(){return `<div class="card"><div class="h">Configuration</div><div class="b" style="font-size:13px;color:var(--tx2)"><p>Edit <code>plugins/UniversalPresence/config.yml</code> lalu <code>/up reload</code>. Semua opsi buyer-configurable.</p><pre style="font:12px/1.7 var(--mono);color:var(--tx2);overflow:auto;margin-top:10px">web.local.bind: 127.0.0.1
-web.public.enabled: false   # true + reverse proxy HTTPS utk public
+ else if(route==="config")v.innerHTML=vConfig();
+ else if(route==="docs")v.innerHTML=vDocs();
+ afterRender();}
+const kpi=(tex,fb,k,val,s)=>`<div class="kpi">${ti(tex,fb,"lg")}<div><div class="k">${k}</div><div class="v">${val}</div>${s?`<div class="s">${s}</div>`:""}</div></div>`;
+function vOverview(){const s=DATA.status||{};return `
+<div class="grid kpis">${kpi("online","users","Online",(s.players?.online??DATA.players.length)+" / "+(s.players?.max??40))}${kpi("status","server","Uptime",s.uptime_seconds?fmt.dur(s.uptime_seconds):"-")}${s.tps!=null?kpi("stats","signal","TPS",Number(s.tps).toFixed(1)):""}${kpi("overview","home","Platform",esc(s.platform||BOOT.platform||""))}</div>
+<div class="grid" style="grid-template-columns:1.45fr 1fr;margin-top:13px">
+ <div class="card"><div class="h">${ti("stats","signal")} Top playtime</div><div class="b">${leaderTable(DATA.leader)}<canvas id="lbChart" style="width:100%;height:130px;margin-top:10px"></canvas></div></div>
+ <div class="card"><div class="h">${ti("activity","activity")} Recent activity</div><div class="b">${DATA.activity.slice(0,9).map(e=>`<div class="fitem"><span class="badge ingame">${esc(e.type)}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">${esc(e.player||"")}</span><span class="ft">${fmt.ago(e.ts)}</span></div>`).join("")||'<div class="empty">No activity yet.</div>'}</div></div>
+</div>
+<div class="card" style="margin-top:13px"><div class="h">${ti("online","users")} Online now <span class="r"><button class="mbtn sm" onclick="click();route='online';render()">View all</button></span></div><div class="b" style="display:flex;gap:10px;flex-wrap:wrap">${DATA.players.slice(0,14).map(p=>`<span data-uuid="${p.uuid}" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:var(--sf2);border:1px solid var(--bd);border-radius:6px;padding:6px 10px;font-size:12px;font-weight:600">${head(p.uuid)}${esc(p.name)}</span>`).join("")||'<div class="empty">No players online.</div>'}</div></div>`;}
+function leaderTable(rows){return rows.length?`<table><tr><th>#</th><th>Player</th><th>Hours</th></tr>${rows.map(r=>`<tr class="click" data-uuid="${r.uuid}"><td>${r.rank}</td><td><span class="pc">${head(r.uuid)}${esc(r.name)}</span></td><td style="font-family:var(--mono);color:var(--cy)">${Number(r.value).toFixed(1)}</td></tr>`).join("")}</table>`:'<div class="empty">No data yet.</div>';}
+function vProfiles(){return `<div class="grid pgrid">${DATA.players.map(p=>`<div class="pcard" data-uuid="${p.uuid}"><div class="t">${head(p.uuid)}<div><b>${esc(p.name)}</b><div style="margin-top:3px">${badge(p.status)}</div></div></div><div class="m">${esc(p.world||"-")} &middot; ${esc(p.gamemode||"-")}<br>session ${fmt.dur(p.session_seconds||0)} &middot; ${Number(p.playtime_hours||0).toFixed(1)}h</div></div>`).join("")||'<div class="empty">No players online.</div>'}</div>`;}
+function vOnline(){return `<div class="card"><div class="h">${ti("online","users")} Online players <span class="r"><input class="inp" id="q" placeholder="Search..." style="width:170px"></span></div><div class="b" style="overflow-x:auto"><table id="ot"><tr><th>Player</th><th>Status</th><th>World</th><th>Mode</th><th>Session</th><th>Lifetime</th></tr>${DATA.players.map(p=>`<tr class="click" data-uuid="${p.uuid}"><td><span class="pc">${head(p.uuid)}${esc(p.name)}</span></td><td>${badge(p.status)}</td><td>${esc(p.world||"-")}</td><td>${esc(p.gamemode||"-")}</td><td style="font-family:var(--mono)">${fmt.dur(p.session_seconds||0)}</td><td style="font-family:var(--mono);color:var(--cy)">${Number(p.playtime_hours||0).toFixed(1)}h</td></tr>`).join("")}</table></div></div>`;}
+function vStats(){return `<div class="card"><div class="h">${ti("stats","signal")} Leaderboard <span class="r"><select class="inp" id="metric" style="width:150px"><option value="playtime">Playtime</option><option value="blocks">Blocks</option><option value="kills">Mob kills</option><option value="kd">K/D</option><option value="distance">Distance</option></select></span></div><div class="b" id="lb">${leaderTable(DATA.leader)}<canvas id="lbChart" style="width:100%;height:130px;margin-top:10px"></canvas></div></div>`;}
+function vActivity(){return `<div class="card"><div class="h">${ti("activity","activity")} Activity <span class="r"><span class="fchip on" data-af="all">All</span>${["join","leave","block","combat","world"].map(f=>`<span class="fchip" data-af="${f}">${f}</span>`).join("")}</span></div><div class="b" id="af">${feedRows(DATA.activity)}</div></div>`;}
+function feedRows(list){return list.map(e=>`<div class="fitem" data-type="${esc(e.type)}"><span class="badge ingame">${esc(e.type)}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">${esc(e.player||"")} ${esc(e.payload&&e.payload!=="{}"?e.payload:"")}</span><span class="ft">${fmt.ago(e.ts)}</span></div>`).join("")||'<div class="empty">No activity yet.</div>';}
+function vEconomy(){const w=DATA.players.filter(p=>p.balance!=null);return `<div class="card"><div class="h">${ti("economy","coin")} Balances</div><div class="b"><table><tr><th>Player</th><th>Balance</th></tr>${w.map(p=>`<tr class="click" data-uuid="${p.uuid}"><td><span class="pc">${head(p.uuid)}${esc(p.name)}</span></td><td style="font-family:var(--mono);color:var(--gd)">${fmt.money(p.balance)}</td></tr>`).join("")||'<tr><td colspan="2"><div class="empty">No economy provider linked.</div></td></tr>'}</table></div></div>`;}
+function vStatus(){const s=DATA.status||{};return `<div class="grid kpis">${kpi("status","server","Status","Online")}${kpi("online","users","Players",(s.players?.online??0)+" / "+(s.players?.max??0))}${kpi("overview","home","Uptime",s.uptime_seconds?fmt.dur(s.uptime_seconds):"-")}${kpi("api","code","Platform",esc(s.platform||""))}</div>
+<div class="card" style="margin-top:13px"><div class="h">${ti("privacy","shield")} Public visibility</div><div class="b" id="stpriv" style="font-size:12.5px;color:var(--tx2)">Loading...</div></div>`;
+}
+function vDiscord(){return `<div class="card"><div class="h">${svg("discord")} Discord integration</div><div class="b" style="font-size:13px;color:var(--tx2)"><p>Webhook notifications: <code>discord.webhook-url</code> in config.yml. Interactive commands run from the Node bot in <code>discord/</code>; the bot token stays in <code>.env</code>, never in the browser.</p><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${["/presence","/server","/online","/player name:","/stats name:"].map(c=>`<span class="fchip">${c}</span>`).join("")}</div></div></div>`;}
+function vApi(){return `<div class="card"><div class="h">${ti("api","code")} REST API v1</div><div class="b"><table><tr><th>Method</th><th>Endpoint</th><th>Auth</th></tr>${[["GET","/api/v1/server/status","public"],["GET","/api/v1/server/players","public"],["GET","/api/v1/server/activity","public"],["GET","/api/v1/player/:uuid","admin / public"],["GET","/api/v1/leaderboard?metric=","public"],["GET","/api/v1/economy","admin"],["GET","/api/v1/config","admin"],["POST","/api/v1/config","admin"]].map(r=>`<tr><td><span class="badge ${r[0]==="GET"?"online":"afk"}">${r[0]}</span></td><td style="font-family:var(--mono);font-size:11.5px">${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table><p style="margin-top:12px;font-size:12px;color:var(--tx3)">Auth header: <code>Authorization: Bearer &lt;token&gt;</code>. Rate limit 120 req/min/IP.</p></div></div>`;}
+function vConfig(){return `<div class="card"><div class="h">${ti("config","cog")} Configuration</div><div class="b" style="font-size:13px;color:var(--tx2)"><p>Edit <code>plugins/UniversalPresence/config.yml</code> then run <code>/up reload</code>. Privacy fields can also be saved live from the Privacy page.</p><pre style="font:12px/1.7 var(--mono);color:var(--tx2);overflow:auto;margin-top:10px;background:var(--bg2);border:1px solid var(--bd);border-radius:6px;padding:12px">web.local.bind: 127.0.0.1
+web.public.enabled: false|true
 web.admin-token: auto
-sync.enabled: false         # hubungkan ke backend eksternal
-tracking: blocks/combat/movement/economy</pre><button class="btn sm" style="margin-top:10px" onclick="route='privacy';render()">Kelola Privacy &rarr;</button></div></div>`;}
-function docs(){return `<div class="card"><div class="h">Documentation</div><div class="b" style="font-size:13px;color:var(--tx2)"><p><b>Install:</b> drop UniversalPresence-1.0.0.jar ke plugins/, start, edit config.yml, restart. Local web: http://127.0.0.1:8090.</p><p style="margin-top:8px"><b>Public:</b> aktifkan <code>web.public.enabled</code>, set <code>base-url</code>, pakai Caddy/nginx HTTPS.</p><p style="margin-top:8px"><b>Support:</b> Bukkit &middot; Spigot &middot; Paper &middot; Purpur &middot; Folia 1.21.11 (Java 21).</p><p style="margin-top:8px"><b>Build:</b> cd plugin &amp;&amp; mvn package.</p></div></div>`;}
-function profilePage(){return `<button class="btn sm" onclick="if(viewer){try{viewer.dispose()}catch(e){}viewer=null}route='profiles';render()">&larr; Profiles</button><div class="profile" style="margin-top:12px"><div><div class="card"><div class="h">3D skin <span class="r" id="vst">loading&hellip;</span></div><div class="b"><div class="stage" id="stage"><canvas id="skin"></canvas><div class="floor"></div><div class="vload" id="vl"><div class="spin"></div>loading renderer&hellip;</div></div><div class="vctrl"><div class="row"><label>Anim</label><select class="inp" id="va"><option>Idle</option><option>Walk</option><option>Run</option><option>Fly</option><option>None</option></select></div><div class="row"><label>Rotate</label><input type="range" id="vr" min="-2" max="2" step="0.1" value="0.6"></div><div class="row"><label>Zoom</label><input type="range" id="vz" min="0.3" max="2" step="0.05" value="0.9"></div><div class="row"><label>Light</label><input type="range" id="vl2" min="0.2" max="2.5" step="0.1" value="1"></div><div class="row"><label>Model</label><select class="inp" id="vm"><option value="auto">Auto</option><option value="default">Classic</option><option value="slim">Slim</option></select></div><div class="row"><button class="btn" id="vreset">Reset</button><button class="btn pri" id="vpng">PNG</button></div></div></div></div></div><div id="pdetail"><div class="card"><div class="b"><div class="vload" style="position:static;background:none"><div class="spin"></div>loading profile&hellip;</div></div></div></div></div>`;}
-async function openProfile(uuid){curPlayer={uuid};if(viewer){try{viewer.dispose()}catch(e){}viewer=null;}route="player";render();try{const d=await api("/api/v1/player/"+uuid);curPlayer=d;$("#pdetail").innerHTML=detail(d);drawDaily(d);mountSkin(uuid);}catch(e){$("#pdetail").innerHTML='<div class="card"><div class="b"><div class="empty">Profil butuh token admin.</div></div></div>';mountSkin(uuid);}}
-function drawDaily(d){const days=(d.daily||[]).slice().reverse();if(!days.length)return;setTimeout(()=>barChart("#dailyChart",days.map(x=>x.day),days.map(x=>Number(x.minutes)),"#22d3ee"),50);}
-function detail(d){const eco=d.economy||{};return `<div class="sec"><h2>${esc(d.name)} ${badge(d.status)}</h2><div class="grid kpis">${kpi("Lifetime",Number(d.playtime_hours||0).toFixed(1)+"h")}${kpi("Session",fmt.dur(d.session_seconds||0))}${kpi("Blocks broken",fmt.num(d.blocks_broken))}${kpi("Mob kills",fmt.num(d.mob_kills))}${kpi("K/D",Number(d.kd||0).toFixed(2))}${kpi("Distance",Number(d.distance_km||0).toFixed(1)+" km")}</div></div><div class="sec"><h2>Daily playtime</h2><div class="card"><div class="b"><canvas id="dailyChart" style="width:100%;height:140px"></canvas></div></div></div><div class="sec"><h2>Economy</h2>${eco.provider&&eco.provider!=="unavailable"?`<div class="grid kpis">${kpi("Balance",fmt.money(eco.balance))}${kpi("Earned",fmt.money(eco.earned))}${kpi("Spent",fmt.money(eco.spent))}</div>`:'<div class="card"><div class="b"><div class="empty">Vault provider unavailable.</div></div></div>'}</div><div class="sec"><h2>Top blocks</h2><div class="card"><div class="b">${(d.top_broken||[]).map(b=>`<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:12.5px"><span>${esc(b.block)}</span><span style="font-family:var(--mono);color:var(--cy)">${fmt.num(b.broken)}</span></div>`).join("")||'<div class="empty">No data.</div>'}</div></div></div><div class="sec"><h2>Combat by entity</h2><div class="card"><div class="b">${(d.by_mob||[]).map(b=>`<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:12.5px"><span>${esc(b.entity)}</span><span style="font-family:var(--mono);color:var(--rd)">${fmt.num(b.kills)}</span></div>`).join("")||'<div class="empty">No data.</div>'}</div></div></div>`;}
-function whenLib(cb,tries){tries=tries||0;if(window.skinview3d)return cb();if(tries>60){const vl=$("#vl");if(vl)vl.textContent="renderer offline";return;}setTimeout(()=>whenLib(cb,tries+1),120);}
-function mountSkin(uuid){whenLib(()=>{const cv=$("#skin");if(!cv)return;try{viewer=new skinview3d.SkinViewer({canvas:cv,width:$("#stage").clientWidth,height:$("#stage").clientHeight,alpha:true,antialias:true,preserveDrawingBuffer:true});viewer.loadSkin("https://crafatar.com/skins/"+uuid+"?default=MHF_Steve",{model:"auto"}).then(()=>{const vl=$("#vl");if(vl)vl.style.display="none";const st=$("#vst");if(st)st.textContent="WebGL";});viewer.animation=new skinview3d.IdleAnimation();viewer.autoRotate=true;viewer.autoRotateSpeed=.6;viewer.zoom=.9;let lights=[];viewer.scene.traverse(o=>{if(o.isLight)lights.push([o,o.intensity])});
+sync.enabled: false
+tracking: world/gamemode/blocks/combat/movement/economy</pre><button class="mbtn sm" style="margin-top:10px" onclick="click();route='privacy';render()">Open privacy editor</button></div></div>`;}
+function vDocs(){return `<div class="card"><div class="h">${ti("docs","book")} Documentation</div><div class="b" style="font-size:13px;color:var(--tx2)"><p>Install: drop the JAR into <code>plugins/</code>, start once, edit <code>config.yml</code>, restart. Local dashboard: <code>http://127.0.0.1:&lt;port&gt;</code>.</p><p style="margin-top:8px">Public access: enable <code>web.public</code> and point a HTTPS reverse proxy at the port, or allocate the port in your panel.</p><p style="margin-top:8px">Platforms: Bukkit, Spigot, Paper, Purpur, Folia &mdash; 1.21.11, Java 21.</p><p style="margin-top:8px">Build: <code>cd plugin &amp;&amp; mvn package</code>.</p></div></div>`;}
+async function loadPrivacy(){const v=$("#view");try{if(!cfg)cfg=(await api("/api/v1/config")).privacy;v.innerHTML=`<div class="card"><div class="h">${ti("privacy","shield")} Privacy <span class="r"><button class="mbtn sm" onclick="savePrivacy()">${svg("check")} Save</button></span></div><div class="b">${Object.keys(cfg).map(k=>`<div class="cfgrow"><div class="lbl"><b>${k}</b><span>Visibility of this field on public pages and API.</span></div><label class="switch"><input type="checkbox" data-k="${k}" ${cfg[k]?"checked":""}><span class="tr"></span></label></div>`).join("")}</div></div>`;}catch(e){v.innerHTML='<div class="card"><div class="b"><div class="empty">Admin token required.</div></div></div>';}}
+async function savePrivacy(){click();const out={};$$("[data-k]").forEach(el=>out[el.dataset.k]=el.checked);try{cfg=(await api("/api/v1/config",{method:"POST",body:JSON.stringify(out)})).privacy;toast("Privacy saved");if(route==="status")loadStatusPriv();}catch(e){toast("Save failed");}}
+async function loadStatusPriv(){try{const c=await api("/api/v1/config");const p=c.privacy;const el=$("#stpriv");if(el)el.innerHTML=Object.entries(p).map(([k,v])=>`<div class="cfgrow" style="border:none;padding:5px 0"><span style="flex:1">${k}</span><span class="badge ${v?"online":"offline"}">${v?"public":"hidden"}</span></div>`).join("");}catch(e){const el=$("#stpriv");if(el)el.textContent="Admin token required to read privacy state.";}}
+function vPlayer(){return `<button class="mbtn sm" onclick="click();leavePlayer();route='profiles';render()">${svg("back")} Profiles</button>
+<div class="profile" style="margin-top:12px">
+ <div>
+  <div class="card"><div class="h">${ti("profiles","user")} 3D skin <span class="r" id="vst" style="font:500 10px var(--mono);color:var(--tx3)">loading</span></div><div class="b">
+   <div class="stage" id="stage"><canvas id="skin"></canvas><div class="floor"></div><img class="floorimg" src="${A}textures/block/grass_block_top.png" alt="" onerror="this.remove()"><div class="vload" id="vl"><div class="spin"></div>loading renderer</div></div>
+   <div class="vctrl">
+    <div class="row"><label>Anim</label><select class="inp" id="va"><option>Idle</option><option>Walk</option><option>Run</option><option>Fly</option><option>None</option></select></div>
+    <div class="row"><label>Model</label><select class="inp" id="vm"><option value="auto">Auto</option><option value="default">Classic</option><option value="slim">Slim</option></select></div>
+    <div class="row"><label>Rotate</label><input type="range" id="vr" min="-2" max="2" step="0.1" value="0.6"></div>
+    <div class="row"><label>Zoom</label><input type="range" id="vz" min="0.3" max="2" step="0.05" value="0.9"></div>
+    <div class="row"><label>Light</label><input type="range" id="vl2" min="0.2" max="2.5" step="0.1" value="1"></div>
+    <div class="row" style="gap:6px"><button class="mbtn sm" id="vreset">${svg("refresh")}</button><button class="mbtn sm" id="vpng">${svg("cam")} PNG</button></div>
+   </div>
+  </div></div>
+ </div>
+ <div id="pdetail"><div class="card"><div class="b"><div class="vload" style="position:static;background:none"><div class="spin"></div>loading profile</div></div></div></div>
+</div>`;}
+async function openProfile(uuid){click();leavePlayer();curPlayer={uuid};route="player";render();
+ try{const d=await api("/api/v1/player/"+uuid);curPlayer=d;$("#title").textContent=d.name;$("#pdetail").innerHTML=detail(d);drawDaily(d);mountSkin(uuid);}
+ catch(e){$("#pdetail").innerHTML='<div class="card"><div class="b"><div class="empty">Admin token required for full profile.</div></div></div>';mountSkin(uuid);}}
+function drawDaily(d){const days=(d.daily||[]).slice().reverse();if(!days.length)return;setTimeout(()=>barChart("#dailyChart",days.map(x=>x.day),days.map(x=>Number(x.minutes)),"#4fd6be"),60);}
+function detail(d){const eco=d.economy||{};return `
+<div class="sec"><h2>${esc(d.name)} ${badge(d.status)}</h2><div class="grid kpis">${kpi("overview","home","Lifetime",Number(d.playtime_hours||0).toFixed(1)+"h")}${kpi("online","users","Session",fmt.dur(d.session_seconds||0))}${kpi("stats","signal","Blocks",fmt.num(d.blocks_broken))}${kpi("activity","activity","Mob kills",fmt.num(d.mob_kills))}${kpi("privacy","shield","K/D",Number(d.kd||0).toFixed(2))}${kpi("status","server","Distance",Number(d.distance_km||0).toFixed(1)+" km")}</div></div>
+<div class="sec"><h2>Daily playtime</h2><div class="card"><div class="b"><canvas id="dailyChart" style="width:100%;height:130px"></canvas></div></div></div>
+<div class="sec"><h2>Economy</h2>${eco.provider&&eco.provider!=="unavailable"?`<div class="grid kpis">${kpi("economy","coin","Balance",fmt.money(eco.balance))}${kpi("economy","coin","Earned",fmt.money(eco.earned))}${kpi("economy","coin","Spent",fmt.money(eco.spent))}</div>`:'<div class="card"><div class="b"><div class="empty">No economy provider linked.</div></div></div>'}</div>
+<div class="sec"><h2>Top blocks broken</h2><div class="card"><div class="b">${(d.top_broken||[]).map(b=>`<div class="fitem"><img src="${A}textures/block/${String(b.block).toLowerCase().replace(/ /g,"_")}.png" style="width:18px;height:18px;image-rendering:pixelated" onerror="this.style.visibility='hidden'" alt=""><span style="flex:1">${esc(b.block)}</span><span style="font-family:var(--mono);color:var(--cy)">${fmt.num(b.broken)}</span></div>`).join("")||'<div class="empty">No data.</div>'}</div></div></div>
+<div class="sec"><h2>Combat by entity</h2><div class="card"><div class="b">${(d.by_mob||[]).map(b=>`<div class="fitem"><span style="flex:1">${esc(b.entity)}</span><span style="font-family:var(--mono);color:var(--rd)">${fmt.num(b.kills)}</span></div>`).join("")||'<div class="empty">No data.</div>'}</div></div></div>`;}
+function whenLib(cb,t){t=t||0;if(window.skinview3d)return cb();if(t>60){const vl=$("#vl");if(vl)vl.textContent="renderer offline";return;}setTimeout(()=>whenLib(cb,t+1),120);}
+function mountSkin(uuid){whenLib(()=>{const cv=$("#skin");if(!cv)return;try{
+ viewer=new skinview3d.SkinViewer({canvas:cv,width:$("#stage").clientWidth,height:$("#stage").clientHeight,alpha:true,antialias:true,preserveDrawingBuffer:true});
+ viewer.loadSkin("https://crafatar.com/skins/"+uuid+"?default=MHF_Steve",{model:"auto"}).then(()=>{const vl=$("#vl");if(vl)vl.style.display="none";const st=$("#vst");if(st)st.textContent="webgl";});
+ viewer.animation=new skinview3d.IdleAnimation();viewer.autoRotate=true;viewer.autoRotateSpeed=.6;viewer.zoom=.9;
+ let lights=[];viewer.scene.traverse(o=>{if(o.isLight)lights.push([o,o.intensity])});
  $("#va").onchange=e=>{const m={Idle:"IdleAnimation",Walk:"WalkAnimation",Run:"RunAnimation",Fly:"FlyAnimation"};viewer.animation=e.target.value==="None"?null:new skinview3d[m[e.target.value]]();};
- $("#vr").oninput=e=>viewer.autoRotateSpeed=+e.target.value;$("#vz").oninput=e=>viewer.zoom=+e.target.value;$("#vl2").oninput=e=>lights.forEach(([o,b])=>o.intensity=b*+e.target.value);
  $("#vm").onchange=e=>viewer.loadSkin("https://crafatar.com/skins/"+uuid,{model:e.target.value});
- $("#vreset").onclick=()=>{viewer.zoom=.9;viewer.autoRotateSpeed=.6;viewer.animation=new skinview3d.IdleAnimation();};
- $("#vpng").onclick=()=>{const a=document.createElement("a");a.href=viewer.canvas.toDataURL("image/png");a.download="skin.png";a.click();};
- new ResizeObserver(()=>{if(viewer){viewer.width=$("#stage").clientWidth;viewer.height=$("#stage").clientHeight;}}).observe($("#stage"));}catch(e){const vl=$("#vl");if(vl)vl.textContent="3D fallback";}});}
-function bind(){$$("[data-uuid]").forEach(el=>el.onclick=()=>openProfile(el.dataset.uuid));const q=$("#q");if(q)q.oninput=()=>{const v=q.value.toLowerCase();$$("#ot tr.click").forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(v)?"":"none");};const m=$("#metric");if(m)m.onchange=async()=>{DATA.leader=(await api("/api/v1/leaderboard?metric="+m.value)).rows||[];$("#lb").innerHTML=leaderTable(DATA.leader)+'<canvas id="lbChart" style="width:100%;height:140px;margin-top:10px"></canvas>';barChart("#lbChart",DATA.leader.map(r=>r.name),DATA.leader.map(r=>Number(r.value)),"#22d3ee");bind();};if(route==="overview"||route==="stats"){setTimeout(()=>barChart("#lbChart",DATA.leader.map(r=>r.name),DATA.leader.map(r=>Number(r.value)),"#22d3ee"),50);}}
-function deskOn(){$("#pxr-vp").content="width=1100";document.body.classList.add("skipped","desk");try{sessionStorage.setItem("pxr_desk","1")}catch(e){}$("#desk").classList.remove("show");}
-function deskOff(){document.body.classList.add("skipped");try{sessionStorage.setItem("pxr_mobile","1")}catch(e){}$("#desk").classList.remove("show");}
-(function(){let d=false,m=false;try{d=sessionStorage.getItem("pxr_desk")==="1";m=sessionStorage.getItem("pxr_mobile")==="1"}catch(e){}if(d){$("#pxr-vp").content="width=1100";document.body.classList.add("skipped","desk")}else if(!m&&matchMedia("(max-width:900px)").matches)setTimeout(()=>$("#desk").classList.add("show"),600);refresh();setInterval(refresh,10000);})();
-</script></body></html>
+ $("#vr").oninput=e=>viewer.autoRotateSpeed=+e.target.value;
+ $("#vz").oninput=e=>viewer.zoom=+e.target.value;
+ $("#vl2").oninput=e=>lights.forEach(([o,b])=>o.intensity=b*+e.target.value);
+ $("#vreset").onclick=()=>{click();viewer.zoom=.9;viewer.autoRotateSpeed=.6;viewer.animation=new skinview3d.IdleAnimation();};
+ $("#vpng").onclick=()=>{click();const a=document.createElement("a");a.href=viewer.canvas.toDataURL("image/png");a.download="skin.png";a.click();};
+ new ResizeObserver(()=>{if(viewer){viewer.width=$("#stage").clientWidth;viewer.height=$("#stage").clientHeight;}}).observe($("#stage"));
+}catch(e){const vl=$("#vl");if(vl)vl.textContent="3d fallback";}});}
+function afterRender(){
+ const q=$("#q");if(q)q.oninput=()=>{const v=q.value.toLowerCase();$$("#ot tr.click").forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(v)?"":"none");};
+ const m=$("#metric");if(m)m.onchange=async()=>{click();DATA.leader=(await api("/api/v1/leaderboard?metric="+m.value)).rows||[];$("#lb").innerHTML=leaderTable(DATA.leader)+'<canvas id="lbChart" style="width:100%;height:130px;margin-top:10px"></canvas>';drawLb();};
+ $$("[data-af]").forEach(c=>c.onclick=()=>{click();$$("[data-af]").forEach(x=>x.classList.remove("on"));c.classList.add("on");const f=c.dataset.af;const list=f==="all"?DATA.activity:DATA.activity.filter(e=>e.type===f||((f==="block"||f==="combat")&&e.type===f));$("#af").innerHTML=feedRows(list);});
+ if(route==="overview"||route==="stats")drawLb();
+ if(route==="status")loadStatusPriv();
+}
+function drawLb(){barChart("#lbChart",DATA.leader.map(r=>r.name),DATA.leader.map(r=>Number(r.value)),"#4fd6be");}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-uuid]");if(el){openProfile(el.dataset.uuid);}});
+(function(){const vp=document.getElementById("pxr-vp");if(matchMedia("(max-width:1100px)").matches){vp.setAttribute("content","width=1100");document.body.classList.add("desk");}})();
+refresh();setInterval(refresh,10000);
+</script>
+</body>
+  </html>
